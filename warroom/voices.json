@@ -1,27 +1,120 @@
 {
+  "_comment": "War Room voice map. Live mode uses gemini_voice. Legacy mode uses voice_id (Cartesia). elevenlabs_voice_id is pulled by the agent-voice-bridge for non-War-Room TTS. Gia routes to Hume EVI at 424-699-3298 — the hume_agent_phone field flags the router to hand off instead of speaking through Gemini. Updated 2026-04-16 for 14 CBI agents.",
+
   "main": {
     "voice_id": "a0e99841-438c-4a64-b679-ae501e7d6091",
     "gemini_voice": "Charon",
-    "name": "Charon / British Male (informative, confident)"
+    "name": "ClaudeClaw Parent Bot — Charon / British Male (deep, authoritative)"
   },
+
+  "yano": {
+    "voice_id": "a0e99841-438c-4a64-b679-ae501e7d6091",
+    "gemini_voice": "Charon",
+    "elevenlabs_voice_id": "akWDGMWv7fsKQBhVKdi4",
+    "name": "Yano Langley — Hand of the King. Deep baritone, deliberate, Serengeti-London."
+  },
+
+  "theo": {
+    "voice_id": "",
+    "gemini_voice": "Rasalgethi",
+    "name": "Theo Katsaros — Master of Whispers (Oracle). Calm intensity, Socratic, Greek-American."
+  },
+
+  "alessandra": {
+    "voice_id": "",
+    "gemini_voice": "Autonoe",
+    "name": "Alessandra Moretti-Reyes — The Royal Bard. Musical Italian, thoughtful pauses."
+  },
+
+  "kairo": {
+    "voice_id": "",
+    "gemini_voice": "Fenrir",
+    "name": "Kairo Vega — Master of Coin. Fast Afro-Latino baritone, clipped under pressure."
+  },
+
+  "gia": {
+    "voice_id": "",
+    "gemini_voice": "Sulafat",
+    "hume_agent_phone": "424-699-3298",
+    "hume_provider": "evi3",
+    "name": "Gia Costa-Moretti — Hand's Confidante. Hume EVI3 (client calls); Gemini Sulafat (War Room only)."
+  },
+
+  "lucian": {
+    "voice_id": "",
+    "gemini_voice": "Algieba",
+    "name": "Lucian Park — Master of War. Low baritone, 70% volume, Seoul-Seattle blend."
+  },
+
+  "elara": {
+    "voice_id": "",
+    "gemini_voice": "Enceladus",
+    "name": "Elara Thorne-Browne — Lady of Form. Soft, 40% less / 200% more, Bajan-Japanese."
+  },
+
+  "ava": {
+    "voice_id": "",
+    "gemini_voice": "Laomedeia",
+    "name": "Ava Kim — Sparrow of the Signal. Enthusiastic articulate, Seoul accent under passion."
+  },
+
+  "amaya": {
+    "voice_id": "",
+    "gemini_voice": "Despina",
+    "name": "Amaya Hunte-Sato — The Weirwood. Low-frequency melodic resonant, Kyoto-Bathsheba."
+  },
+
+  "orion": {
+    "voice_id": "",
+    "gemini_voice": "Achird",
+    "name": "Orion Kenji Valeriano — Grand Maester. Soft precise, trilingual Zen cadence."
+  },
+
+  "gary-tan": {
+    "voice_id": "",
+    "gemini_voice": "Iapetus",
+    "name": "Gary Tan — Master of Structures. Measured deliberate, Pacific NW + Taiwanese."
+  },
+
+  "kieran": {
+    "voice_id": "",
+    "gemini_voice": "Zubenelgenubi",
+    "name": "Kieran Flanagan — Printer's Son. Direct factual Dublin."
+  },
+
+  "julie": {
+    "voice_id": "",
+    "gemini_voice": "Erinome",
+    "name": "Julie McCoy — Mistress of Lenses. Clear measured production-cadenced American."
+  },
+
+  "sabrina": {
+    "voice_id": "",
+    "gemini_voice": "Gacrux",
+    "name": "Sabrina Romanov — The Render Witch. Low-amplitude crisp, Eastern European."
+  },
+
   "research": {
     "voice_id": "bf991597-6c13-47e4-8411-91ec2de5c466",
     "gemini_voice": "Kore",
-    "name": "Kore / American Female (firm, analytical)"
+    "name": "Research fallback — Kore / American Female (firm, analytical)"
   },
+
   "comms": {
     "voice_id": "c2ac25f9-ecc4-4f56-9095-651354df60c0",
     "gemini_voice": "Aoede",
-    "name": "Aoede / American Male (breezy, warm)"
+    "name": "Comms fallback — Aoede / American Male (breezy, warm)"
   },
+
   "content": {
     "voice_id": "a01c369f-6d2d-4185-bc20-b32c225eab70",
     "gemini_voice": "Leda",
-    "name": "Leda / British Female (youthful, creative)"
+    "name": "Content fallback — Leda / British Female (youthful, creative)"
   },
+
   "ops": {
     "voice_id": "2ee87190-8f84-4925-97da-e52547f9462c",
     "gemini_voice": "Alnilam",
-    "name": "Alnilam / American Male (firm, direct)"
+    "name": "Ops fallback — Alnilam / American Male (firm, direct)"
   }
 }
