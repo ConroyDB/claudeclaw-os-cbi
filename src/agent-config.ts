@@ -68,15 +68,14 @@ export function loadAgentConfig(agentId: string): AgentConfig {
   const botTokenEnv = raw['telegram_bot_token_env'] as string;
   const model = raw['model'] as string | undefined;
 
-  if (!name || !botTokenEnv) {
-    throw new Error(`Agent config ${configPath} must have 'name' and 'telegram_bot_token_env'`);
+  if (!name) {
+    throw new Error(`Agent config ${configPath} must have 'name'`);
   }
 
-  const env = readEnvFile([botTokenEnv]);
-  const botToken = process.env[botTokenEnv] || env[botTokenEnv] || '';
-  if (!botToken) {
-    throw new Error(`Bot token not found: set ${botTokenEnv} in .env`);
-  }
+  // Token is optional — agent runs locally without Telegram if absent or set to "placeholder"
+  const env = botTokenEnv ? readEnvFile([botTokenEnv]) : {};
+  const rawToken = botTokenEnv ? (process.env[botTokenEnv] || env[botTokenEnv] || '') : '';
+  const botToken = rawToken === 'placeholder' ? '' : rawToken;
 
   let obsidian: AgentConfig['obsidian'];
   const obsRaw = raw['obsidian'] as Record<string, unknown> | undefined;

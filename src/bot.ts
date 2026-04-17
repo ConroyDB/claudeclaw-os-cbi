@@ -866,9 +866,11 @@ export function createBot(): Bot {
   ];
   const skillCommands = discoverSkillCommands();
   const allCommands = [...builtInCommands, ...skillCommands].slice(0, 100); // Telegram limit: 100 commands
-  bot.api.setMyCommands(allCommands)
-    .then(() => logger.info({ count: skillCommands.length }, 'Registered %d skill commands with Telegram', skillCommands.length))
-    .catch((err) => logger.warn({ err }, 'Failed to register bot commands with Telegram'));
+  if (activeBotToken) {
+    bot.api.setMyCommands(allCommands)
+      .then(() => logger.info({ count: skillCommands.length }, 'Registered %d skill commands with Telegram', skillCommands.length))
+      .catch((err) => logger.warn({ err }, 'Failed to register bot commands with Telegram'));
+  }
 
   // /help — list available commands
   bot.command('help', (ctx) => {

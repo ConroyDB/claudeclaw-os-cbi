@@ -115,10 +115,10 @@ async function main(): Promise<void> {
   if (!activeBotToken) {
     if (AGENT_ID === 'main') {
       logger.error('Bot token is not set. Run npm run setup to configure it.');
+      process.exit(1);
     } else {
-      logger.error({ agentId: AGENT_ID }, `Configuration for agent "${AGENT_ID}" is broken: bot token not set. Check .env or re-run npm run agent:create.`);
+      logger.info({ agentId: AGENT_ID }, `Agent "${AGENT_ID}" has no Telegram token — running in local-only mode (MC/Discord/War Room).`);
     }
-    process.exit(1);
   }
 
   acquireLock();
@@ -356,6 +356,12 @@ async function main(): Promise<void> {
   process.on('SIGTERM', () => void shutdown());
 
   logger.info({ agentId: AGENT_ID }, 'Starting ClaudeClaw...');
+
+  // Skip all Telegram setup for local-only agents (no token configured)
+  if (!activeBotToken) {
+    logger.info({ agentId: AGENT_ID }, 'Local-only mode: skipping Telegram bot startup');
+    return;
+  }
 
   // Clear any existing webhook so polling works cleanly (e.g., if token was
   // previously used with a webhook-based bot or another ClaudeClaw instance).
