@@ -175,6 +175,24 @@ async function main(): Promise<void> {
 
   cleanupOldUploads();
 
+  // Local-only mode: no Telegram token — run as a headless worker.
+  // Keeps the process alive so the scheduler can execute mission tasks
+  // and the dashboard can detect this agent as "running" via PID file.
+  if (!activeBotToken) {
+    logger.info({ agentId: AGENT_ID }, 'Local-only mode: headless worker (no Telegram)');
+    initScheduler(async () => {}, AGENT_ID);
+    const keepAlive = setInterval(() => {}, 60 * 60 * 1000);
+    const localShutdown = async () => {
+      clearInterval(keepAlive);
+      releaseLock();
+      process.exit(0);
+    };
+    process.on('SIGINT', () => void localShutdown());
+    process.on('SIGTERM', () => void localShutdown());
+    logger.info({ agentId: AGENT_ID }, 'Worker online (headless)');
+    return;
+  }
+
   const bot = createBot();
 
   // Dashboard only runs in the main bot process
