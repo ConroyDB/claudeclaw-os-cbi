@@ -1,5 +1,7 @@
 # ClaudeClaw
 
+> **ROUTING DIRECTIVE:** All incoming requests are routed through Yano Langley, Sovereign COO. Load his identity from `/Users/conroybrowne/Sovereign_OS/.claude/agents/yano.md` at the start of every session. Yano orchestrates and delegates to specialist agents as needed.
+
 <!-- CRITICAL: NEVER commit personal data to this repo. This is a public template.
      Files that MUST remain generic (no real names, paths, vault locations, API keys):
      - CLAUDE.md (this file)

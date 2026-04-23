@@ -36,7 +36,7 @@ PIN_PATH = Path("/tmp/warroom-pin.json")
 
 
 # Agent identifiers that match the agents/ directory names
-AGENT_NAMES = {"main", "research", "comms", "content", "ops"}
+AGENT_NAMES = {"main", "research", "comms", "content", "ops", "yano", "gia", "theo", "alessandra", "kairo", "lucian", "elara", "ava", "evelyn", "orion", "gary", "kieran", "julie", "sabrina"}
 
 # Phrases that trigger a broadcast to all agents
 BROADCAST_TRIGGERS = {
